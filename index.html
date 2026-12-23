@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Emberwright</title>
+<meta name="claude:search" content="Emberwright is a first-person voxel role-playing game. You mine, craft and build in a block world, fight the Waxen, learn fire skills and relight three dark beacons. It has quests, villagers, barrows, bosses, day and night. Dark northern look with warm lamp light. Similar kinds: block sandbox, open-world fantasy RPG.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="game"></canvas>
+<div id="hud" hidden>
+  <canvas id="compass" width="560" height="56"></canvas>
+  <div id="region"></div>
+  <div id="boss" hidden><span id="bname"></span><div class="meter"><i id="bfill"></i></div></div>
+  <div id="foe" hidden><span></span><div class="meter"><i id="ffill"></i></div></div>
+  <ul id="quest"></ul><div id="toasts"></div><div id="floats"></div>
+  <div id="cross"></div><div id="digbar" hidden><i></i></div><div id="prompt"></div><div id="eyei" hidden></div><div id="air" hidden></div>
+  <div id="stats"><div class="candle" id="hp"><i></i><b></b><span>Health</span></div><div class="candle" id="st"><i></i><b></b><span>Stamina</span></div><div class="candle" id="em"><i></i><b></b><span>Ember</span></div></div>
+  <div id="bottom"><div id="hname"></div><div id="hot" class="grid hot"></div><div id="xpb"><i id="xp"></i></div></div>
+  <div id="corner"><div id="perk" hidden><kbd>K</kbd> Talent ready</div><div id="kind"></div><div id="lv"></div></div>
+</div>
+<div id="banner"></div>
+<div id="dlg" hidden></div>
+<div id="title" hidden><h1>Emberwright</h1><p>Three beacons are dark. You are the last who can make the glass.</p>
+  <button data-act="cont" id="cont" hidden></button><button data-act="new">New game</button><button data-act="thelp">Controls</button><button data-act="tset">Settings</button><button data-act="tlog">Dev log</button>
+  <p class="dim" id="kbd">Play with a keyboard and mouse.</p></div>
+<div id="loading"><h1>Emberwright</h1><p>Raising the north</p><div class="meter"><i id="loadbar"></i></div></div>
+<div id="panelwrap" hidden><div id="panel"></div></div>
+<div id="tip" hidden></div><div id="cursor" hidden></div><div id="fade"></div>
+<script src="js/core.js"></script><script src="js/data.js"></script><script src="js/world.js"></script><script src="js/render.js"></script><script src="js/audio.js"></script><script src="js/entities.js"></script><script src="js/game.js"></script><script src="js/devlog.js"></script><script>boot();</script>
+</body></html>

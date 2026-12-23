@@ -1,0 +1,1 @@
+window.DEVLOG = `<h1>Dev log</h1><h2>0.2, 23 December 2026</h2><p>The tower stairs now reach the top floor. The last steps had a ceiling that was too low.</p><p>Nights are brighter, so you can see the ground in the forest.</p><p>Roads now join the main places. Lamps stand beside them.</p><h2>0.1, 23 December 2026</h2><p>First playable build.</p>`;
