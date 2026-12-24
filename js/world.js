@@ -16,7 +16,10 @@ const SITES = [
   { id: 'c3', name: 'Ice-road camp', x: -20, z: -130, h: 41, r: 9, kind: 'camp' },
   { id: 'c4', name: 'Peat-cutter ruin', x: -130, z: 110, h: 33, r: 9, kind: 'camp' },
   { id: 't1', name: 'Old Lampmaker tower', x: 45, z: -62, h: 40, r: 8, kind: 'tower' },
-  { id: 't2', name: 'Saltwind tower', x: 60, z: 215, h: 36, r: 8, kind: 'tower' }
+  { id: 't2', name: 'Saltwind tower', x: 60, z: 215, h: 36, r: 8, kind: 'tower' },
+  { id: 'd1', name: 'The Sunken Choir', x: -252, z: -134, h: 37, r: 9, kind: 'deep', boss: 'cantor' },
+  { id: 'd2', name: 'Orrick Deepworks', x: 102, z: -128, h: 44, r: 9, kind: 'deep', boss: 'thrall' },
+  { id: 'd3', name: 'The Grey Nursery', x: 222, z: -224, h: 37, r: 9, kind: 'deep', boss: 'widow' }
 ];
 const SITE = Object.fromEntries(SITES.map(s => [s.id, s]));
 

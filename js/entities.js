@@ -9,6 +9,13 @@ const MOB = {
   wolf: { name: 'Rime wolf', hp: 28, dmg: 8, spd: 5.2, w: .8, h: 1, reach: 1.9, aggro: 17, xp: 12, coins: [0, 0], loot: [['hide', .85, 1, 2], ['meat', .6, 1, 1]] },
   goat: { name: 'Fell goat', hp: 18, dmg: 0, spd: 3.6, w: .8, h: 1.2, passive: 1, xp: 3, coins: [0, 0], loot: [['meat', 1, 1, 3], ['hide', .8, 1, 2]] },
   moth: { name: 'Night moth', hp: 14, dmg: 6, spd: 4.4, w: .7, h: .6, reach: 1.7, aggro: 24, fly: 1, xp: 9, coins: [0, 0], loot: [['dust', .75, 1, 2]] },
+  drowned: { name: 'Drowned chorister', hp: 60, dmg: 14, spd: 2.5, w: .6, h: 1.9, reach: 2.2, aggro: 18, xp: 24, wax: 1, coins: [4, 14], loot: [['wax', .9, 1, 3], ['silver', .2, 1, 1], ['tonic', .1, 1, 1]] },
+  cinder: { name: 'Cinder miner', hp: 78, dmg: 17, spd: 2.9, w: .7, h: 1.9, reach: 2.4, aggro: 18, xp: 28, coins: [6, 18], loot: [['coal', 1, 1, 3], ['iron', .5, 1, 2], ['shard', .2, 1, 1]] },
+  grub: { name: 'Dusk grub', hp: 24, dmg: 9, spd: 4.6, w: .7, h: .65, reach: 1.7, aggro: 18, xp: 11, coins: [0, 0], loot: [['dust', .5, 1, 1]] },
+  spitter: { name: 'Silk spitter', hp: 44, dmg: 13, spd: 2.4, w: .8, h: 1.1, reach: 14, ranged: 'ash', aggro: 20, xp: 26, coins: [0, 0], loot: [['dust', 1, 1, 3], ['shard', .2, 1, 1]] },
+  cantor: { name: 'The Sunken Cantor', hp: 560, dmg: 22, spd: 2.5, w: 1.1, h: 3.4, reach: 4, aggro: 40, boss: 1, wax: 1, xp: 260, coins: [120, 170], loot: [['shard', 1, 3, 5], ['tonic', 1, 2, 2]] },
+  thrall: { name: 'Halvar, the Iron Thrall', hp: 700, dmg: 29, spd: 2.8, w: 1.5, h: 3.5, reach: 4.2, aggro: 40, boss: 1, xp: 300, coins: [130, 190], loot: [['iron', 1, 5, 9], ['shard', 1, 3, 6]] },
+  widow: { name: 'The Dusk Widow', hp: 620, dmg: 24, spd: 3.4, w: 2, h: 2, reach: 4, aggro: 40, boss: 1, xp: 340, coins: [140, 200], loot: [['dust', 1, 4, 8], ['shard', 1, 4, 6]] },
   ringer: { name: 'The Drowned Ringer', hp: 400, dmg: 22, spd: 2.5, w: 1.3, h: 3.4, reach: 4, aggro: 40, boss: 1, wax: 1, xp: 160, coins: [90, 130], loot: [['strand1', 1, 1, 1], ['shard', 1, 3, 4], ['tonic', 1, 2, 2]] },
   hulk: { name: 'Old Rootback', hp: 520, dmg: 27, spd: 2.7, w: 1.9, h: 3.8, reach: 4.4, aggro: 40, boss: 1, xp: 200, coins: [90, 150], loot: [['strand2', 1, 1, 1], ['shard', 1, 3, 5], ['silver', 1, 2, 4]] },
   priest: { name: 'Abbess Hoar', hp: 430, dmg: 18, spd: 2.6, w: .9, h: 2.7, reach: 24, aggro: 44, boss: 1, wax: 1, xp: 220, coins: [110, 160], loot: [['strand3', 1, 1, 1], ['shard', 1, 4, 6], ['tonic', 1, 2, 3]] },
@@ -35,9 +42,12 @@ function puff(x, y, z, n, col, o = {}) {
 function dropItem(x, y, z, key, n) { drops.push({ x, y, z, vx: rand(-1.5, 1.5), vy: 3, vz: rand(-1.5, 1.5), w: .3, h: .3, key, n, age: 0 }); }
 const isSoft = m => { if (!m.t.wax) return false; const [s, b] = lightAt(m.x, m.y + 1, m.z); return b > .6 || s * G.day > .8 || rings.some(r => Math.hypot(r.x - m.x, r.z - m.z) < r.r); };
 
+const widowLit = m => (getL(Math.floor(m.x), Math.floor(m.y + 1), Math.floor(m.z)) & 15) >= 9 || rings.some(r => Math.hypot(r.x - m.x, r.z - m.z) < r.r);
 function hitMob(m, dmg, o = {}) {
   if (m.npc || m.dead) return false;
   let k = 1; if (isSoft(m) || m.soft > 0) k *= 1.35; if (o.silver && m.t.wax) k *= 1.33; if (m.type === 'vael' && m.state === 'feed') k *= 1.3;
+  if (m.ward) { if (!m.told || m.age - m.told > 6) { m.told = m.age; toast('The drowned sing him whole. Ring a choir bell!'); } floats.push({ x: m.x, y: m.y + m.h + .2, z: m.z, t: 0, s: 'Warded', c: '#8fd0e6' }); SFX.play('block'); return true; }
+  if (m.daze > 0) k *= 1.5; if (m.type === 'widow' && !(m.soft > 0) && !widowLit(m)) { k *= .3; if (!m.told || m.age - m.told > 9) { m.told = m.age; toast('Her scales drink the blow. She is weak in the light.'); } }
   if (o.sneak && m.state === 'idle' && !m.t.boss) { k *= o.sneak; toast('Unseen strike, x' + o.sneak); skillUp('shadow', 12); }
   dmg = Math.max(1, dmg * k * rand(.92, 1.08)); m.hp -= dmg; m.hurt = .22; m.lastHit = 4;
   floats.push({ x: m.x + rand(-.3, .3), y: m.y + m.h + .2, z: m.z + rand(-.3, .3), t: 0, s: String(Math.round(dmg)), c: o.fire ? '#ffb04a' : k > 1.2 ? '#fff0b8' : '#efe6d2' });
@@ -82,7 +92,7 @@ function updateMobs(dt) {
     if (!chunkAt(Math.floor(m.x) >> 4, Math.floor(m.z) >> 4)) { if (!m.npc) mobs.splice(i, 1); continue; }
     if (!m.npc && !m.t.boss && d > 95) { mobs.splice(i, 1); continue; }
     if (m.y < 0) { m.hp = 0; mobs.splice(i, 1); continue; }
-    if (m.burn > 0) { m.burn -= dt; m.btick = (m.btick || 0) + dt; if (m.btick > .5) { m.btick = 0; m.hp -= 4 + P.skills.kindling.lv * .5; puff(m.x, m.y + m.h * .5, m.z, 4, ['#ff9a2e', '#ffdc92'], { em: 1, g: -4, up: 1 }); if (m.hp <= 0) { killMob(m); continue; } } }
+    if (m.ward) m.burn = 0; if (m.burn > 0) { m.burn -= dt; m.btick = (m.btick || 0) + dt; if (m.btick > .5) { m.btick = 0; m.hp -= 4 + P.skills.kindling.lv * .5; puff(m.x, m.y + m.h * .5, m.z, 4, ['#ff9a2e', '#ffdc92'], { em: 1, g: -4, up: 1 }); if (m.hp <= 0) { killMob(m); continue; } } }
     if (m.npc) { npcAI(m, dt, d); continue; }
     if (m.t.boss) { bossAI(m, dt, d); continue; }
     m.stag = Math.max(0, m.stag - dt); m.cd -= dt;
@@ -133,6 +143,8 @@ function bossAI(m, dt, d) {
   if (m.type === 'vael') return vaelAI(m, dt, d);
   const far = Math.hypot(P.x - home.arena[0], P.z - home.arena[2]);
   if (far > 42 || P.dead_) { m.out = (m.out || 0) + dt; if (m.out > 4) { mobs.splice(mobs.indexOf(m), 1); toast(m.t.name + ' sinks back into the dark.'); return; } } else m.out = 0;
+  if (m.daze > 0) { m.daze -= dt; m.wind = m.charge = m.atk = 0; m.vx = m.vz = 0; m.vy -= 24 * dt; moveBody(m, dt); if (Math.random() < dt * 14) puff(m.x, m.y + m.h, m.z, 1, ['#ffdc92'], { em: 1, spd: 1, g: 0 }); return; }
+  if (m.type === 'cantor') { const f = m.hp / m.maxHp, n = f < .34 ? 2 : f < .67 ? 1 : 0; if (n > (m.wards || 0)) { m.wards = n; m.ward = 1; m.wind = 0; m.cd = .6; SFX.play('roar', m); toast('The drowned sing. He cannot be hurt until a choir bell rings.'); for (let k = 0; k < 2; k++) spawnMob('drowned', m.x + (k ? 3 : -3), m.y + .2, m.z, { state: 'chase', minion: 1 }); } if (m.ward && Math.random() < dt * 30) { const a = rand(TAU); puff(m.x + Math.cos(a) * 1.6, m.y + rand(0, 3), m.z + Math.sin(a) * 1.6, 1, ['#8fd0e6'], { em: 1.4, spd: .3, g: -1 }); } }
   let mx = 0, mz = 0; const rage = m.hp < m.maxHp * .45, want = aim(m, P.x, P.z);
   if (!(m.wind > 0 && m.wind < .25)) m.yaw += angDiff(want, m.yaw) * Math.min(1, dt * 4);
   if (m.wind > 0) {
@@ -140,19 +152,24 @@ function bossAI(m, dt, d) {
     if (m.wind <= 0) {
       m.atk = 0; m.sw = .3; m.cd = rand(.8, 1.6) * (rage ? .65 : 1);
       if (m.move === 'slam') { SFX.play('slam', m); shake(.3); puff(m.x - Math.sin(m.yaw) * 2.4, m.y + .2, m.z - Math.cos(m.yaw) * 2.4, 24, ['#737b81', '#56402d'], { spd: 5, area: 2 }); if (Math.hypot(P.x - (m.x - Math.sin(m.yaw) * 2), P.z - (m.z - Math.cos(m.yaw) * 2)) < m.t.reach * .75 && P.y - m.y < 2.6) hurtPlayer(m.dmg, m); }
-      if (m.move === 'toll') { SFX.play('toll', m); shake(.35); for (let k = 0; k < (rage ? 3 : 2); k++) waves.push({ x: m.x, y: m.y, z: m.z, r: 1, spd: 9, max: 24, dmg: m.dmg * .8, delay: k * .85, c: m.type === 'hulk' ? '#a87f4a' : '#8fd0e6', src: m }); }
+      if (m.move === 'toll') { SFX.play('toll', m); shake(.35); for (let k = 0; k < (rage ? 3 : 2); k++) waves.push({ x: m.x, y: m.y, z: m.z, r: 1, spd: 9, max: 24, dmg: m.dmg * .8, delay: k * .85, c: m.type === 'hulk' || m.type === 'thrall' ? '#a87f4a' : '#8fd0e6', src: m }); }
       if (m.move === 'rock') { fire(m, 'rock', 17, 0, .6); if (rage) { fire(m, 'rock', 15, .3, .6); fire(m, 'rock', 15, -.3, .6); } }
       if (m.move === 'bolts') for (let k = -2; k <= 2; k++) if (rage || Math.abs(k) < 2) fire(m, 'frost', 14, k * .2);
       if (m.move === 'spikes') for (let k = 0; k < (rage ? 9 : 6); k++) spikes.push({ x: P.x + (k ? rand(-5, 5) : 0), z: P.z + (k ? rand(-5, 5) : 0), y: P.y, t: -k * .13, dmg: m.dmg });
-      if (m.move === 'call') { SFX.play('alert', m); for (let k = 0; k < 2; k++) { const a = rand(TAU), q = spawnMob(m.type === 'priest' ? 'chanter' : 'waxen', m.x + Math.cos(a) * 4, m.y + 1, m.z + Math.sin(a) * 4, { state: 'chase', minion: 1 }); puff(q.x, q.y + 1, q.z, 20, ['#9fd8ee'], { em: .8 }); } }
+      if (m.move === 'call') { SFX.play('alert', m); for (let k = 0; k < 2; k++) { const a = rand(TAU), q = spawnMob({ priest: 'chanter', cantor: 'drowned', widow: 'grub' }[m.type] || 'waxen', m.x + Math.cos(a) * 4, m.y + 1, m.z + Math.sin(a) * 4, { state: 'chase', minion: 1 }); puff(q.x, q.y + 1, q.z, 20, ['#9fd8ee'], { em: .8 }); } }
+      if (m.move === 'ash') for (let k = -2; k <= 2; k++) if (rage || Math.abs(k) < 2) fire(m, 'ash', 11, k * .3);
+      if (m.move === 'snuff') { const l = ARENALAMPS.filter(q => getB(...q) === B.dusklit).sort((a, b) => Math.hypot(a[0] - m.x, a[2] - m.z) - Math.hypot(b[0] - m.x, b[2] - m.z))[0]; if (l) { setB(...l, B.dusklamp); puff(l[0] + .5, l[1] + .8, l[2] + .5, 30, ['#807a8c', '#d5d0dc'], { spd: 3 }); SFX.play('frost', m); toast('She drinks a lamp dark.'); } }
       if (m.move === 'charge') { m.charge = 1.1; m.hitC = false; SFX.play('roar', m); }
     }
   } else if (m.charge > 0) {
-    m.charge -= dt; m.vx = -Math.sin(m.yaw) * 13; m.vz = -Math.cos(m.yaw) * 13; if (!m.hitC && d < 2.6 && Math.abs(P.y - m.y) < 3) { m.hitC = true; hurtPlayer(m.dmg * 1.2, m); } if (m.wall) { m.charge = 0; m.cd = 2.2; shake(.4); SFX.play('slam', m); }
+    m.charge -= dt; m.vx = -Math.sin(m.yaw) * 13; m.vz = -Math.cos(m.yaw) * 13; if (!m.hitC && d < 2.6 && Math.abs(P.y - m.y) < 3) { m.hitC = true; hurtPlayer(m.dmg * 1.2, m); } if (m.wall) { m.charge = 0; m.cd = 2.2; shake(.4); SFX.play('slam', m); if (m.type === 'thrall') { m.daze = 3.2; toast('Halvar cracks against the stone. Strike now!'); } }
   } else if (m.cd <= 0) {
     const go = (mv, t) => { m.move = mv; m.wind = m.windMax = t * (rage ? .82 : 1); }, r = Math.random(), few = mobs.filter(q => q.minion).length < 3;
     if (m.type === 'ringer') { if (rage && few && r < .2) go('call', 1); else if (d < 4.4 && r < .6) go('slam', .75); else if (r < .85 || d < 9) go('toll', 1.1); else m.cd = .4; }
     if (m.type === 'hulk') { if (d < 4.8 && r < .6) go('slam', .8); else if (d > 7 && r < .4) go('charge', .8); else if (d > 6 && r < .8) go('rock', .8); else go('toll', 1); }
+    if (m.type === 'cantor') { if (m.ward) go(r < .5 ? 'toll' : 'bolts', 1); else if (d < 4.4 && r < .55) go('slam', .75); else if (few && r < .7) go('call', 1); else go(r < .85 ? 'toll' : 'bolts', .9); }
+    if (m.type === 'thrall') { if (d > 5 && r < .6) go('charge', .85); else if (d < 4.8 && r < .75) go('slam', .8); else go(r < .88 ? 'toll' : 'rock', .95); }
+    if (m.type === 'widow') { const lit = ARENALAMPS.some(q => getB(...q) === B.dusklit); if (lit && r < .22) go('snuff', 1.3); else if (few && r < .36) go('call', .9); else if (d < 4.4 && r < .7) go('slam', .6); else if (r < .82) go('ash', .8); else go('spikes', .8); }
     if (m.type === 'priest') { if (few && r < .16) go('call', 1); else if (r < .55) go('bolts', .75); else if (r < .85) go('spikes', .8); else { puff(m.x, m.y + 1.4, m.z, 40, ['#dff3fb', '#9fd8ee'], { em: .7, areaY: 2.4 }); const a = rand(TAU); m.x = home.arena[0] + Math.cos(a) * 5; m.z = home.arena[2] + Math.sin(a) * 2; m.y = home.h + 1.2; m.cd = .5; SFX.play('frost', m); } }
   } else if (m.type === 'priest') { const s = d < 8 ? -1 : d > 15 ? 1 : 0; mx = dx / d * s - dz / d * .5; mz = dz / d * s + dx / d * .5; }
   else if (d > 2.6) { mx = dx / d; mz = dz / d; }
@@ -238,6 +255,18 @@ function drawMob(e) {
     const n = NPCS[e.npc]; humanoid(e, { legs: '#3a332c', coat: n.coat, trim: n.trim, skin: n.skin, apron: n.apron, cloak: n.cloak, skirt: n.hood || n.apron, hand: e.npc === 'tamsin' ? (D, Bx) => { Bx(D, 0, -.3, -.12, .06, 1.9, .06, '#5a4030'); Bx(D, 0, .72, -.12, .2, .26, .2, '#ffcf73', .9); Bx(D, 0, .88, -.12, .26, .06, .26, '#3a3030'); } : e.npc === 'bram' ? (D, Bx) => { Bx(D, 0, -.66, -.2, .06, .06, .5, '#7b5836'); Bx(D, 0, -.66, -.45, .16, .2, .14, '#5c636c'); } : null,
       head: (H, Bx) => { Bx(H, 0, .24, 0, .42, .44, .42, n.skin); Bx(H, -.1, .25, -.215, .07, .07, .02, '#241c18'); Bx(H, .1, .25, -.215, .07, .07, .02, '#241c18'); Bx(H, 0, .17, -.23, .08, .1, .05, n.skin); Bx(H, 0, .46, .02, .46, .1, .46, n.hair); Bx(H, 0, .28, .2, .46, .4, .08, n.hair); if (n.beard) Bx(H, 0, .04, -.2, .36, .2, .1, n.hair); if (n.hood) { Bx(H, 0, .5, .03, .52, .1, .52, n.coat); Bx(H, 0, .22, .24, .52, .56, .08, n.coat); Bx(H, -.24, .22, .04, .06, .56, .46, n.coat); Bx(H, .24, .22, .04, .06, .56, .46, n.coat); } if (n.hat) { Bx(H, 0, .5, 0, .74, .06, .74, '#3b2a1c'); Bx(H, 0, .62, 0, .42, .2, .42, '#3b2a1c'); Bx(H, 0, .55, 0, .44, .06, .44, n.trim); } } }, sk, bl); return;
   }
+  if (t === 'drowned' || t === 'cantor') {
+    const C = t === 'cantor', w = '#a9c4bd', w2 = '#7f9c96', gl = e.ward ? 2.4 : 1.5;
+    humanoid(e, { s: C ? 1.8 : 1, legs: '#2f4644', boots: '#26383a', coat: C ? '#28404c' : '#3f5a58', trim: C ? '#b8934a' : '#5f7a3f', skin: w, sleeve: C ? '#28404c' : '#4f6d68', skirt: 1, cloak: C ? '#1f3038' : null, lean: -.08, armL: e.state === 'chase' && !C ? -1.1 : e.ward ? -2.4 : null, armR: e.ward ? -2.4 : null,
+      head: (H, Bx) => { Bx(H, 0, .22, 0, .4, .42, .4, w); Bx(H, 0, .06, -.21, .16, .14, .03, '#152022'); Bx(H, -.1, .27, -.205, .09, .07, .03, '#152022'); Bx(H, .1, .27, -.205, .09, .07, .03, '#152022'); Bx(H, -.1, .27, -.225, .05, .05, .02, '#8fe6d0', gl); Bx(H, .1, .27, -.225, .05, .05, .02, '#8fe6d0', gl); for (const [a, b] of [[-.18, .34], [.05, .42], [.2, .28]]) Bx(H, a, .3 - b / 3, .2, .07, b, .05, '#5f7a3f'); if (C) { Bx(H, 0, .5, 0, .48, .12, .48, '#b8934a'); for (const a of [-.18, 0, .18]) Bx(H, a, .64, -.18, .07, a ? .16 : .28, .07, '#cda95a'); } else Bx(H, 0, .45, .02, .43, .08, .43, w2); },
+      hand: C ? (D, Bx) => { Bx(D, 0, -.3, -.12, .06, 1.9, .06, '#6d5530'); Bx(D, 0, .7, -.12, .3, .3, .3, '#b8934a'); Bx(D, 0, .5, -.12, .38, .08, .38, '#cda95a'); } : null }, sk, bl); return;
+  }
+  if (t === 'cinder' || t === 'thrall') {
+    const C = t === 'thrall', hot = e.daze > 0 ? .5 : 1.6, a = C ? '#4b4f55' : '#3a3331';
+    humanoid(e, { s: C ? 1.8 : 1, legs: '#2b2725', coat: a, trim: '#d9572e', skin: C ? '#5c636c' : '#4a3b34', sleeve: C ? '#5c636c' : '#4a3b34', apron: !C, lean: C ? -.12 : -.05,
+      head: (H, Bx) => { Bx(H, 0, .2, 0, .4, .38, .4, C ? '#5c636c' : '#4a3b34'); Bx(H, 0, .42, 0, .48, .14, .48, C ? '#7e868b' : '#8a7a5a'); Bx(H, -.1, .24, -.21, .09, .05, .02, '#ff8a3a', hot); Bx(H, .1, .24, -.21, .09, .05, .02, '#ff8a3a', hot); if (C) { Bx(H, 0, .08, -.19, .34, .2, .08, '#3a3d42'); for (const q of [-1, 1]) { Bx(H, q * .42, -.08, 0, .34, .24, .5, '#7e868b'); Bx(H, q * .42, -.08, -.26, .16, .08, .02, '#ff8a3a', hot); } } else Bx(H, 0, .46, -.26, .14, .12, .06, '#ffcf73', 1.4); },
+      hand: (D, Bx) => { Bx(D, 0, -.66, -.3, .07, .07, .9, '#5a4030'); if (C) { Bx(D, 0, -.66, -.8, .5, .36, .34, '#6b7278'); Bx(D, 0, -.66, -.98, .4, .28, .04, '#ff8a3a', hot); } else { Bx(D, 0, -.66, -.72, .07, .6, .08, '#8d959b'); } } }, sk, bl); return;
+  }
   if (t === 'waxen' || t === 'chanter' || t === 'warden') {
     const sft = isSoft(e), w = sft ? '#f0dfb4' : '#d2c5a6', w2 = sft ? '#d9b877' : '#a89b7c', ch = t === 'chanter', wd = t === 'warden';
     humanoid(e, { s: wd ? 1.25 : 1, legs: w2, boots: w2, coat: ch ? '#3d4a63' : wd ? '#4b4a4c' : '#6a5f50', trim: wd ? '#a5713f' : '#4a4036', skin: w, sleeve: ch ? '#3d4a63' : w, skirt: ch, lean: -.14, armL: e.state === 'chase' && !wd ? -1.1 : null,
@@ -252,6 +281,14 @@ function drawMob(e) {
   const T = e.hurt > 0 ? .55 : 0, fall = e.dead ? Math.min(1, e.deadT * 2.4) * 1.5 : 0, Bx = (M, x, y, z, w, h, d, c, em = 0) => box(M, x, y, z, w, h, d, c, em, sk, bl, T);
   let m = mat(e.x, e.y, e.z, e.yaw); if (fall && !e.t.fly) m = M4.mul(M4.mul(m, M4.tr(0, .3, 0)), M4.rz(fall));
   const g = Math.sin(e.walk * 1.2) * Math.min(1, (e.mv || 0) * .3) * .8;
+  if (t === 'grub' || t === 'spitter' || t === 'widow') {
+    const W = t === 'widow', s = W ? 2 : t === 'spitter' ? 1.05 : .75, lit = W && (e.soft > 0 || widowLit(e)), c = W ? (lit ? '#a89ec0' : '#3c3849') : t === 'spitter' ? '#8a8496' : '#cfc9d6', c2 = W ? (lit ? '#d9d2e6' : '#5a5568') : '#aaa5b4', dk = '#2c2838', eye = t === 'grub' ? '#d2a6e8' : '#ffb04a', rear = e.atk * -.5;
+    m = mat(e.x, e.y, e.z, e.yaw, s); if (e.dead) m = M4.mul(M4.mul(m, M4.tr(0, .5, 0)), M4.rz(Math.min(1, e.deadT * 2) * 2.6));
+    for (let k = 0; k < 4; k++) { const y = .42 + Math.sin(e.walk * 1.4 - k) * .04, z = .1 + k * .3, r = [.6, .74, .66, .4][k]; Bx(m, 0, y, z, r, r * .8, .32, k & 1 ? c2 : c); if (W) for (const q of [-.2, .2]) Bx(m, q, y + r * .42, z, .1, .06, .1, eye, lit ? 1.2 : .3); }
+    const H = joint(m, 0, .46, -.12, rear); Bx(H, 0, 0, -.14, .5, .44, .36, c2); for (const q of [-1, 1]) { Bx(H, q * .13, .1, -.33, .1, .1, .04, eye, 1.6); Bx(H, q * .22, .02, -.33, .06, .06, .04, eye, 1.6); Bx(H, q * .1, -.2, -.36, .06, .18, .1, dk); }
+    for (const q of [-1, 1]) for (let k = 0; k < (t === 'grub' ? 3 : 4); k++) { const L = joint(m, q * .3, .42, -.05 + k * .24, 0, q * (k - 1.5) * -.28, q * (.75 + Math.sin(e.walk * 1.6 + k * 2 + q) * .18)), n = t === 'grub' ? .3 : .75; Bx(L, q * n / 2, 0, 0, n, .07, .07, dk); if (t !== 'grub') { const K = joint(L, q * n, 0, 0, 0, 0, -q * 1.75); Bx(K, q * .38, 0, 0, .76, .055, .055, dk); } }
+    if (W) for (const q of [-1, 1]) { const A = joint(m, q * .2, .78, .2, .25, q * .5, q * (.35 + Math.sin(e.age * 2) * .06)); Bx(A, q * .4, 0, .15, .8, .03, .5, c2); Bx(A, q * .55, .02, .15, .2, .02, .2, dk); } return;
+  }
   if (t === 'wolf') {
     const c = '#9fb0bd', c2 = '#6f8290', W = e.atk * .3; Bx(m, 0, .66, .05, .42, .42, .95, c); Bx(m, 0, .72, -.28, .5, .5, .42, '#b9c8d2'); for (const a of [-.12, 0, .12]) Bx(m, a, .98, -.1 + a, .07, .2, .12, '#dff3fb');
     const H = joint(m, 0, .86, -.5, -W + Math.sin(e.age * 2) * .04); Bx(H, 0, .06, -.14, .32, .3, .34, c); Bx(H, 0, -.02, -.4, .17, .16, .26, c2); Bx(H, -.11, .27, -.06, .09, .15, .07, c2); Bx(H, .11, .27, -.06, .09, .15, .07, c2); Bx(H, -.08, .1, -.32, .05, .05, .02, '#8fdcff', 1.5); Bx(H, .08, .1, -.32, .05, .05, .02, '#8fdcff', 1.5);

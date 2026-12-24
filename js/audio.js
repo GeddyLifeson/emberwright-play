@@ -1,6 +1,7 @@
 'use strict';
 const SFX = {
   ac: null, muted: /[?&]mute/.test(location.search) || !!navigator.webdriver, vol: .7, mus: .5,
+  wake() { if (this.ac && this.ac.state === 'suspended') this.ac.resume().catch(() => { }); },
   init() { if (this.ac || this.muted) return; try { const A = this.ac = new (window.AudioContext || window.webkitAudioContext)(); this.out = A.createDynamicsCompressor(); this.out.connect(A.destination); this.fx = A.createGain(); this.fx.connect(this.out); this.mg = A.createGain(); this.mg.connect(this.out);
     const n = A.sampleRate, b = this.nb = A.createBuffer(1, n * 2, n), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     const ir = A.createBuffer(2, n * 2.6, n); for (let c = 0; c < 2; c++) { const q = ir.getChannelData(c); for (let i = 0; i < q.length; i++) q[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / q.length, 2.6); } this.rev = A.createConvolver(); this.rev.buffer = ir; const rg = A.createGain(); rg.gain.value = .5; this.rev.connect(rg); rg.connect(this.mg);

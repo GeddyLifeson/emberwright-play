@@ -161,6 +161,20 @@ block('wardstone', 'Ward brick', { hard: 1e9, t: 'brick' });
 
 block('gravel', 'Road gravel', { hard: .6, sound: 'stone' });
 block('deadlamp', 'Dead road lamp', { shape: 'box', box: [4, 0, 4, 12, 10, 12], hard: 1e9, use: 'lamp', drop: null });
+tex('silk', P => { P.fill(hx('8d8a94 a3a0aa b8b5be cbc8d0'), 1, 2); for (let i = 0; i < 5; i++) P.line(P.r() * 16 | 0, 0, P.r() * 16 | 0, 15, [222, 219, 228]); });
+tex('seal', P => { P.fill(hx('24262c 2c2f37 343842'), 2, 2); P.rect(0, 0, 16, 1, [92, 150, 172]); P.rect(0, 15, 16, 1, [92, 150, 172]); P.line(3, 3, 12, 12, [143, 208, 230]); P.line(12, 3, 3, 12, [143, 208, 230]); P.rect(6, 6, 4, 4, [216, 243, 251]); });
+tex('chime', P => { P.fill(hx('8a6a2e a5813f b8934a cda95a'), 1, 3); P.rect(0, 12, 16, 2, [95, 138, 120]); P.rect(0, 3, 16, 1, [109, 85, 48]); });
+tex('tablet', P => { P.fill(hx('5b646c 68727a 77828a'), 2, 1); for (let y = 3; y < 14; y += 3) for (let x = 2; x < 14; x++) if (P.r() < .7) P.px(x, y, [226, 214, 180]); });
+tex('coldfront', P => { P.fill(hx('3a3d42 464a50 53585f'), 2, 2); P.rect(4, 6, 8, 7, [16, 15, 16]); for (let x = 5; x < 12; x += 2) P.rect(x, 6, 1, 7, [92, 98, 104]); });
+tex('duskS', P => { P.fill(hx('35323d 413d4a 4d4958'), 1, 2); P.rect(5, 4, 6, 8, [112, 106, 128]); });
+const fixed = { hard: 1e9, drop: null };
+block('wardcut', 'Warded stone', { ...fixed, t: 'stonebrick' }); block('wardmoss', 'Warded stone', { ...fixed, t: 'mossbrick' }); block('wardbeam', 'Warded beam', { ...fixed, t: 'darkplanks' }); block('wardsilk', 'Moth silk', { ...fixed, t: 'silk', sound: 'leaf' }); block('wardslate', 'Warded slate', { ...fixed, t: 'slate' });
+block('seal', 'Sealed door', { ...fixed, light: 5, glow: .5, use: 'seal', say: 'Look at the sealed door' });
+const chime = { ...fixed, shape: 'box', box: [3, 0, 3, 13, 14, 13], t: 'chime', use: 'chime' };
+block('bellchild', "Child's bell", { ...chime, box: [5, 0, 5, 11, 9, 11], say: "Ring the child's bell" }); block('bellnet', "Net-man's bell", { ...chime, say: "Ring the net-man's bell" }); block('belltide', 'Tide bell', { ...chime, box: [1, 0, 1, 15, 16, 15], say: 'Ring the tide bell' }); block('belldeep', 'Choir bell', { ...chime, light: 6, glow: .2, say: 'Ring the choir bell' });
+block('furnacecold', 'Cold furnace', { ...fixed, t: ['kilnT', 'coldfront', 'kilnT'], use: 'furnace', say: 'Light the furnace (1 pitchcoal or torch)' }); block('furnacelit', 'Burning furnace', { ...fixed, t: ['kilnT', 'kilnS', 'kilnT'], light: 14, glow: .4 });
+block('dusklamp', 'Dark lamp', { ...fixed, shape: 'box', box: [4, 0, 4, 12, 13, 12], t: 'duskS', use: 'dusk', say: 'Light the lamp' }); block('dusklit', 'Lit lamp', { ...fixed, shape: 'box', box: [4, 0, 4, 12, 13, 12], t: 'lantern', light: 15, glow: .9 });
+block('tablet', 'Carved tablet', { ...fixed, shape: 'box', box: [2, 0, 6, 14, 15, 10], use: 'tablet', say: 'Read the tablet' });
 const ITEMS = {};
 const item = (key, name, o = {}) => ITEMS[key] = { key, name, stack: 99, value: 1, ...o };
 for (const b of BLOCKS) if (b.id) item(b.key, b.name, { block: b.id, value: 1 });
@@ -182,10 +196,13 @@ blade('club', 'Knotted club', 9, .45, 3, 3, '#8a6440'); blade('stoneblade', 'Fli
 blade('greatsword', 'Orrick greatsword', 38, .75, 3.8, 110, '#b9c4cc', { big: 1, desc: 'Slow and heavy. Staggers most foes.' }); blade('silversword', 'Silver sword', 27, .36, 3.2, 130, '#eef6fb', { silver: 1, desc: 'Cuts Waxen for a third more damage.' });
 blade('emberblade', 'Emberwright blade', 44, .38, 3.5, 300, '#ffb04a', { fire: 1, desc: 'Sets foes alight.' });
 item('bow', 'Yew bow', { stack: 1, weapon: 'bow', dmg: 26, value: 40, col: '#9a6b3f' }); item('emberbow', 'Ember bow', { stack: 1, weapon: 'bow', dmg: 46, fire: 1, value: 260, col: '#ffb04a' });
+blade('orrickmaul', 'Orrick maul', 86, .8, 4, 280, '#d9772e', { big: 1, desc: 'Slow. It hits up to four foes and staggers them.' }); item('duskbow', 'Dusk bow', { stack: 1, weapon: 'bow', dmg: 62, value: 280, col: '#aaa5b4', desc: 'Silent, pale and very strong.' });
+item('watchbadge', 'Watch badge', { quest: true, value: 0, desc: 'Worn by the night watch of Wickholt.' }); item('hymnal', 'Drowned hymnal', { quest: true, value: 0, desc: 'The ink ran. The tune did not.' }); item('forgeheart', 'Forge heart', { quest: true, value: 0, desc: 'Iron, and still warm.' }); item('duskscale', "Widow's scale", { quest: true, value: 0, desc: 'As wide as a dinner plate.' });
 const armor = (k, n, a, v, col, o = {}) => item(k, n, { stack: 1, armor: a, value: v, col, desc: `Blocks ${Math.round(a * 100)}% of damage.`, ...o });
 armor('hidearmor', 'Hide coat', .15, 20, '#8a6440'); armor('ironarmor', 'Iron harness', .3, 90, '#aeb8bf'); armor('emberarmor', 'Emberplate', .45, 320, '#d9772e', { desc: 'Blocks 45% of damage. You do not take cold damage.', warm: 1 });
 const charm = (k, n, desc, eff, col) => item(k, n, { stack: 1, charm: eff, desc, value: 80, col });
 charm('charmwolf', 'Wolf-tooth charm', 'You move 12% faster.', { speed: .12 }, '#e8e2d0'); charm('charmmoth', 'Moth-wing charm', 'Falls do not hurt you and you jump higher.', { fall: 1, jump: .12 }, '#b5b0bd'); charm('charmcoal', 'Coal-heart charm', 'Ember returns 60% faster.', { ember: .6 }, '#f07a2a'); charm('charmmole', 'Mole charm', 'You dig 40% faster.', { dig: .4 }, '#7f6a58'); charm('charmwax', 'Waxen thumb', 'Hits return 6% of damage as health.', { leech: .06 }, '#dccfb2');
+charm('charmbell', 'Drowned chime', 'Cold does not slow you and you do not run out of air.', { warm: 1, air: 1 }, '#5fa8b8'); charm('charmpane', "Grandfather's pane", 'You carry a warm light. Ember returns 40% faster.', { light: 1, ember: .4 }, '#ffcf73');
 
 const R = (out, n, need, at = null) => ({ out, n, need, at });
 const RECIPES = [
@@ -224,7 +241,7 @@ const SPR = {
   strand: ['..h....h....', '..hh..hh....', '...hhhh.....', '....HH......', '...hhhh.....', '..hh..hh....', '..h....h....', '..hh..hh....', '...hhhh.....', '....HH......', '...hhhh.....', '..hh..hh....'],
   hide: ['.h........h.', '.hh.hhhh.hh.', '..hhhhhhhh..', '..hhHHHHhh..', '...hHHHHh...', '...hHHHHh...', '...hHHHHh...', '..hhHHHHhh..', '..hhhhhhhh..', '.hh.hhhh.hh.', '.h...hh...h.', '............']
 };
-const SPRMAP = { stick: ['stick'], coal: ['lump', '#33373e'], rawiron: ['lump', '#c4936c'], iron: ['bar', '#c9d1d6'], rawsilver: ['lump', '#bfd2de'], silver: ['bar', '#eef6fb'], shard: ['crystal', '#ff9a2e'], hide: ['hide', '#8a6440'], wax: ['lump', '#dccfb2'], dust: ['dots', '#aaa5b4'], meat: ['food', '#c25a50'], roast: ['food', '#96582c'], berries: ['dots', '#6296e2'], stew: ['bowl', '#b5622c'], tonic: ['flask', '#d2403c'], emberdraught: ['flask', '#ff9a2e'], arrow: ['arrow', '#aeb8bf'], bell: ['bell', '#d4aa4c'], heartwick: ['strand', '#ffb04a'], strand1: ['strand', '#5fa8b8'], strand2: ['strand', '#7f9c50'], strand3: ['strand', '#c4e4f2'] };
+const SPRMAP = { stick: ['stick'], coal: ['lump', '#33373e'], rawiron: ['lump', '#c4936c'], iron: ['bar', '#c9d1d6'], rawsilver: ['lump', '#bfd2de'], silver: ['bar', '#eef6fb'], shard: ['crystal', '#ff9a2e'], hide: ['hide', '#8a6440'], wax: ['lump', '#dccfb2'], dust: ['dots', '#aaa5b4'], meat: ['food', '#c25a50'], roast: ['food', '#96582c'], berries: ['dots', '#6296e2'], stew: ['bowl', '#b5622c'], tonic: ['flask', '#d2403c'], emberdraught: ['flask', '#ff9a2e'], arrow: ['arrow', '#aeb8bf'], bell: ['bell', '#d4aa4c'], heartwick: ['strand', '#ffb04a'], strand1: ['strand', '#5fa8b8'], strand2: ['strand', '#7f9c50'], strand3: ['strand', '#c4e4f2'], watchbadge: ['bar', '#d4aa4c'], hymnal: ['hide', '#5fa8b8'], forgeheart: ['crystal', '#d9572e'], duskscale: ['crystal', '#aaa5b4'] };
 const shadeHex = (h, k) => { const n = parseInt(h.slice(1), 16); return `rgb(${[16, 8, 0].map(s => Math.min(255, ((n >> s) & 255) * k) | 0)})`; };
 function spriteFor(it) { return it.tool ? [it.tool, it.col] : it.weapon ? [it.weapon, it.col] : it.armor ? ['armor', it.col] : it.charm ? ['charm', it.col] : SPRMAP[it.key] || ['lump', '#999999']; }
 function makeIcons() {
