@@ -2,7 +2,7 @@
 const TABLETS = {}, GATES = {}, ARENALAMPS = [], DEEPBOX = {};
 const TABLET = {
   v1: ['Verse on the font', 'The child called first, and the water listened. The net-man answered from his boat. The tide came last, and it came for everyone. Ring us as we went.'],
-  v2: ['Shift board', 'Three fires turn the great door. West, east and far east. One lump of pitchcoal each. If the bridge is out again, tell Halvar. Do not go down for the tools.'],
+  v2: ['Shift board', 'Three fires turn the great door. West, east and north-east. One lump of pitchcoal each. If the bridge is out again, tell Halvar. Do not go down for the tools.'],
   v3: ['Scratched into silk', 'It hates a lit lamp. We lit four and the wall went soft like butter. Each one we lit, they came for us. Keep your back to the flame.'],
   m1: ["Lampmaker's mark, one", 'Hung the choir lamps today. The Cantor asked for a light that would never go out. I told him no such lamp exists. He said he would look for one under the water.'],
   m2: ["Lampmaker's mark, two", 'Halvar Orrick paid me in iron. Good man. He says his arms are tired and the forge is not. He asked if a man could be cast. I laughed. He did not.'],

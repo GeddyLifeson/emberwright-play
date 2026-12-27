@@ -13,13 +13,13 @@ const MOB = {
   cinder: { name: 'Cinder miner', hp: 78, dmg: 17, spd: 2.9, w: .7, h: 1.9, reach: 2.4, aggro: 18, xp: 28, coins: [6, 18], loot: [['coal', 1, 1, 3], ['iron', .5, 1, 2], ['shard', .2, 1, 1]] },
   grub: { name: 'Dusk grub', hp: 24, dmg: 9, spd: 4.6, w: .7, h: .65, reach: 1.7, aggro: 18, xp: 11, coins: [0, 0], loot: [['dust', .5, 1, 1]] },
   spitter: { name: 'Silk spitter', hp: 44, dmg: 13, spd: 2.4, w: .8, h: 1.1, reach: 14, ranged: 'ash', aggro: 20, xp: 26, coins: [0, 0], loot: [['dust', 1, 1, 3], ['shard', .2, 1, 1]] },
-  cantor: { name: 'The Sunken Cantor', hp: 560, dmg: 22, spd: 2.5, w: 1.1, h: 3.4, reach: 4, aggro: 40, boss: 1, wax: 1, xp: 260, coins: [120, 170], loot: [['shard', 1, 3, 5], ['tonic', 1, 2, 2]] },
-  thrall: { name: 'Halvar, the Iron Thrall', hp: 700, dmg: 29, spd: 2.8, w: 1.5, h: 3.5, reach: 4.2, aggro: 40, boss: 1, xp: 300, coins: [130, 190], loot: [['iron', 1, 5, 9], ['shard', 1, 3, 6]] },
-  widow: { name: 'The Dusk Widow', hp: 620, dmg: 24, spd: 3.4, w: 2, h: 2, reach: 4, aggro: 40, boss: 1, xp: 340, coins: [140, 200], loot: [['dust', 1, 4, 8], ['shard', 1, 4, 6]] },
-  ringer: { name: 'The Drowned Ringer', hp: 400, dmg: 22, spd: 2.5, w: 1.3, h: 3.4, reach: 4, aggro: 40, boss: 1, wax: 1, xp: 160, coins: [90, 130], loot: [['strand1', 1, 1, 1], ['shard', 1, 3, 4], ['tonic', 1, 2, 2]] },
-  hulk: { name: 'Old Rootback', hp: 520, dmg: 27, spd: 2.7, w: 1.9, h: 3.8, reach: 4.4, aggro: 40, boss: 1, xp: 200, coins: [90, 150], loot: [['strand2', 1, 1, 1], ['shard', 1, 3, 5], ['silver', 1, 2, 4]] },
-  priest: { name: 'Abbess Hoar', hp: 430, dmg: 18, spd: 2.6, w: .9, h: 2.7, reach: 24, aggro: 44, boss: 1, wax: 1, xp: 220, coins: [110, 160], loot: [['strand3', 1, 1, 1], ['shard', 1, 4, 6], ['tonic', 1, 2, 3]] },
-  vael: { name: 'Vaelith, the Hollow Moth', hp: 1150, dmg: 26, spd: 11, w: 3.4, h: 2.6, reach: 5, aggro: 999, boss: 1, fly: 1, xp: 600, coins: [300, 400], loot: [] }
+  cantor: { name: 'The Sunken Cantor', hp: 1220, dmg: 30, spd: 2.5, w: 1.1, h: 3.4, reach: 4, aggro: 40, boss: 1, wax: 1, xp: 260, coins: [120, 170], loot: [['shard', 1, 3, 5], ['tonic', 1, 2, 2]] },
+  thrall: { name: 'Halvar, the Iron Thrall', hp: 2230, dmg: 46, spd: 2.8, w: 1.5, h: 3.5, reach: 4.2, aggro: 40, boss: 1, xp: 300, coins: [130, 190], loot: [['iron', 1, 5, 9], ['shard', 1, 3, 6]] },
+  widow: { name: 'The Dusk Widow', hp: 1850, dmg: 50, spd: 3.4, w: 2, h: 2, reach: 4, aggro: 40, boss: 1, xp: 340, coins: [140, 200], loot: [['dust', 1, 4, 8], ['shard', 1, 4, 6]] },
+  ringer: { name: 'The Drowned Ringer', hp: 800, dmg: 33, spd: 2.5, w: 1.3, h: 3.4, reach: 4, aggro: 40, boss: 1, wax: 1, xp: 160, coins: [90, 130], loot: [['shard', 1, 3, 4], ['tonic', 1, 2, 2]] },
+  hulk: { name: 'Old Rootback', hp: 1370, dmg: 32, spd: 2.7, w: 1.9, h: 3.8, reach: 4.4, aggro: 40, boss: 1, xp: 200, coins: [90, 150], loot: [['shard', 1, 3, 5], ['silver', 1, 2, 4]] },
+  priest: { name: 'Abbess Hoar', hp: 820, dmg: 22, spd: 2.6, w: .9, h: 2.7, reach: 24, aggro: 44, boss: 1, wax: 1, xp: 220, coins: [110, 160], loot: [['shard', 1, 4, 6], ['tonic', 1, 2, 3]] },
+  vael: { name: 'Vaelith, the Hollow Moth', hp: 1950, dmg: 56, spd: 11, w: 3.4, h: 2.6, reach: 5, aggro: 999, boss: 1, fly: 1, xp: 600, coins: [300, 400], loot: [] }
 };
 const NPCS = {
   tamsin: { name: 'Elder Tamsin', role: 'Keeper of the hearth', coat: '#7c3b26', trim: '#d9a24a', hair: '#cfcac0', skin: '#b98a68', hood: 1 },
@@ -63,13 +63,13 @@ function hitMob(m, dmg, o = {}) {
 function killMob(m) {
   m.dead = true; m.deadT = 0; SFX.play(m.t.boss ? 'bossdie' : 'die', m); gainXp(m.t.xp);
   puff(m.x, m.y + m.h * .5, m.z, m.t.boss ? 90 : 22, m.t.wax ? ['#e5dabf', '#c7b999'] : ['#8a8090', '#5b575a'], { spd: 4, area: m.w, areaY: m.h, life: 1.2 });
-  const c = Math.round(rand(m.t.coins[0], m.t.coins[1]) * (P.perks.purse ? 1.5 : 1)); if (c > 0) { P.coins += c; toast(`+${c} marks`); }
+  const c = Math.round(rand(m.t.coins[0], m.t.coins[1]) * (P.perks.purse ? 1.5 : 1)); if (c > 0) { P.coins += c; toast(`+${c} ${c === 1 ? 'mark' : 'marks'}`); }
   for (const [k, ch, a, b] of m.t.loot) if (Math.random() < ch) dropItem(m.x, m.y + m.h * .5, m.z, k, Math.round(rand(a, b)));
   P.kills[m.type] = (P.kills[m.type] || 0) + 1; if (m.spawn) P.dead[m.spawn] = P.clock;
   onKill(m);
 }
 function hurtPlayer(d, src, o = {}) {
-  if (P.dead_ || P.inv > 0 || P.won_) return; let g = d;
+  if (P.dead_ || P.inv > 0 || P.won && !P.seenEnd) return; let g = d;
   if (o.warmable && P.equip.armor && ITEMS[P.equip.armor].warm) g = 0;
   if (P.guard && src && Math.abs(angDiff(aim(P, src.x, src.z), P.yaw)) < 1.1 && !o.wave) { if (P.st > 4) { P.st -= d * .9; const perfect = P.guardT < .22; g *= perfect ? 0 : .28; SFX.play('block'); shake(.12); if (perfect) { floats.push({ x: P.x, y: P.y + 1.8, z: P.z, t: 0, s: 'Perfect guard', c: '#9fd8ee' }); if (src.hp && !src.t.boss) { src.stag = 1.1; src.wind = 0; } } skillUp('grit', 6); } }
   const a = P.equip.armor ? ITEMS[P.equip.armor].armor : 0; g *= (1 - a) * (1 - .025 * (P.skills.grit.lv - 1)) * (P.perks.thick ? .88 : 1);
@@ -102,7 +102,7 @@ function updateMobs(dt) {
       if (m.flee > 0) { m.flee -= dt; mx = -dx / d; mz = -dz / d; sp *= 1.5; }
       else { m.think -= dt; if (m.think < 0) { m.think = rand(2, 6); m.dir = Math.random() < .5 ? null : rand(TAU); } if (m.dir != null) { mx = Math.cos(m.dir); mz = Math.sin(m.dir); sp *= .35; } }
     } else {
-      const ag = m.t.aggro * (P.sneak ? .42 * (P.perks.hush ? .6 : 1) : 1) * (P.inVillage ? .4 : 1);
+      const ag = m.t.aggro * (P.sneak ? .42 * (P.perks.hush ? .6 : 1) * .96 ** (P.skills.shadow.lv - 1) : 1) * (P.inVillage ? .4 : 1);
       if (m.state === 'idle') {
         m.think -= dt; if (m.think < 0) { m.think = rand(2, 6); m.dir = Math.random() < .55 ? null : Math.atan2(m.hz - m.z, m.hx - m.x) + rand(-1.6, 1.6); }
         if (m.dir != null) { mx = Math.cos(m.dir); mz = Math.sin(m.dir); sp *= .3; }
@@ -201,7 +201,7 @@ function vaelAI(m, dt, d) {
 function updateStuff(dt) {
   for (let i = shots.length - 1; i >= 0; i--) {
     const s = shots[i]; s.life -= dt; let end = s.life <= 0;
-    if (s.stuck) { if (s.mine && Math.hypot(P.x - s.x, P.y + 1 - s.y, P.z - s.z) < 1.6) { give('arrow', 1, true); end = true; } if (end) shots.splice(i, 1); continue; }
+    if (s.stuck) { if (s.mine && Math.hypot(P.x - s.x, P.y + 1 - s.y, P.z - s.z) < 1.6) { if (s.free || give('arrow', 1, true)) end = true; } if (end) shots.splice(i, 1); continue; }
     s.vy -= s.g * dt; if (s.kind === 'ash') { const dx = P.x - s.x, dy = P.y + 1 - s.y, dz = P.z - s.z, l = Math.hypot(dx, dy, dz); s.vx += dx / l * 6 * dt; s.vy += dy / l * 6 * dt; s.vz += dz / l * 6 * dt; }
     const sp = Math.hypot(s.vx, s.vy, s.vz), h = raycast(s.x, s.y, s.z, s.vx / sp, s.vy / sp, s.vz / sp, sp * dt);
     if (s.mine) { for (const m of mobs) { if (m.npc || m.dead) continue; const steps = Math.ceil(sp * dt / .5); let hit = false; for (let k = 0; k <= steps && !hit; k++) { const f = k / steps * dt, x = s.x + s.vx * f, y = s.y + s.vy * f, z = s.z + s.vz * f; hit = Math.hypot(x - m.x, z - m.z) < m.w * .62 + s.r && y > m.y - .2 && y < m.y + m.h + .3; } if (hit) { hitMob(m, s.dmg, { kx: s.vx / sp, kz: s.vz / sp, kb: 3, fire: s.fire, sneak: s.sneak }); if (m.type === 'vael') m.glare = (m.glare || 0) + (s.kind === 'flare' ? 34 : 9); if (s.kind === 'flare') { m.soft = 5; boom(s); } if (s.kind === 'arrow') { skillUp('archery', 9); } else skillUp('kindling', 9); end = true; break; } } }
@@ -212,7 +212,7 @@ function updateStuff(dt) {
     s.x += s.vx * dt; s.y += s.vy * dt; s.z += s.vz * dt;
   }
   for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.life -= dt; if (p.life <= 0) { parts[i] = parts[parts.length - 1]; parts.pop(); continue; } p.vy -= p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; if (p.g > 0 && SOLID[getB(Math.floor(p.x), Math.floor(p.y), Math.floor(p.z))]) { p.y -= p.vy * dt; p.vy = 0; p.vx *= .6; p.vz *= .6; } }
-  for (let i = drops.length - 1; i >= 0; i--) { const d = drops[i]; d.age += dt; const l = Math.hypot(P.x - d.x, P.y + .8 - d.y, P.z - d.z); if (d.age > .5 && l < 2.6 && !P.dead_) { d.x += (P.x - d.x) * dt * 9; d.y += (P.y + .8 - d.y) * dt * 9; d.z += (P.z - d.z) * dt * 9; if (l < .8 && give(d.key, d.n, true)) { SFX.play('pop'); drops.splice(i, 1); } continue; } d.vy -= 18 * dt; d.vx *= .97; d.vz *= .97; moveBody(d, dt); if (d.ground) d.vx = d.vz = 0; if (d.age > 240 && !ITEMS[d.key].quest || d.y < 0) drops.splice(i, 1); }
+  for (let i = drops.length - 1; i >= 0; i--) { const d = drops[i]; d.age += dt; const l = Math.hypot(P.x - d.x, P.y + .8 - d.y, P.z - d.z); if (d.age > .5 && l < 2.6 && !P.dead_) { d.x += (P.x - d.x) * dt * 9; d.y += (P.y + .8 - d.y) * dt * 9; d.z += (P.z - d.z) * dt * 9; if (l < .8 && give(d.key, d.n, true)) { SFX.play('pop'); drops.splice(i, 1); } continue; } d.vy -= 18 * dt; d.vx *= .97; d.vz *= .97; moveBody(d, dt); if (d.ground) d.vx = d.vz = 0; if (d.age > 240 && !d.keep && !ITEMS[d.key].quest || d.y < 0) drops.splice(i, 1); }
   for (let i = waves.length - 1; i >= 0; i--) { const w = waves[i]; if (w.delay > 0) { w.delay -= dt; continue; } w.r += w.spd * dt; if (!w.hit && Math.abs(Math.hypot(P.x - w.x, P.z - w.z) - w.r) < .7 && P.y - w.y < .55 && P.y - w.y > -2) { w.hit = true; hurtPlayer(w.dmg, w.src, { wave: 1 }); } if (w.r > w.max) waves.splice(i, 1); }
   for (let i = spikes.length - 1; i >= 0; i--) { const s = spikes[i], o = s.t; s.t += dt; if (o < .8 && s.t >= .8) { SFX.play('frost', s); puff(s.x, s.y + .5, s.z, 10, ['#dff3fb', '#9fd8ee'], { em: .6 }); if (Math.hypot(P.x - s.x, P.z - s.z) < 1.3 && Math.abs(P.y - s.y) < 2.4) hurtPlayer(s.dmg, { x: s.x + .1, z: s.z }, { wave: 1, warmable: 1 }); } if (s.t > 1.6) spikes.splice(i, 1); }
   for (let i = rings.length - 1; i >= 0; i--) { const r = rings[i]; r.life -= dt; if (r.life <= 0) { rings.splice(i, 1); continue; } r.tick = (r.tick || 0) + dt; if (r.tick > .5) { r.tick = 0; if (Math.hypot(P.x - r.x, P.z - r.z) < r.r) P.hp = Math.min(P.maxHp, P.hp + 3 + P.skills.kindling.lv * .4); for (const m of mobs) if (!m.npc && !m.dead && Math.hypot(m.x - r.x, m.z - r.z) < r.r && Math.abs(m.y - r.y) < 4) hitMob(m, 5 + P.skills.kindling.lv, { fire: 1 }); } if (Math.random() < dt * 30) { const a = rand(TAU); puff(r.x + Math.cos(a) * r.r, r.y + .1, r.z + Math.sin(a) * r.r, 1, ['#ff9a2e', '#ffdc92'], { em: 1, g: -3, spd: .3 }); } }

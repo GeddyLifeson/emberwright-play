@@ -149,7 +149,7 @@ block('thatchslab', 'Thatch slab', { hard: .4, sound: 'leaf', shape: 'box', box:
 block('brickslab', 'Slate slab', { ...rock, shape: 'box', box: [0, 0, 0, 16, 8, 16], t: 'brick' });
 block('fence', 'Fence post', { ...wood, shape: 'box', box: [6, 0, 6, 10, 16, 10], t: 'darkplanks' });
 block('brazier', 'Beacon brazier', { hard: 1e9, shape: 'box', box: [1, 0, 1, 15, 12, 15], use: 'brazier' });
-block('waxblock', 'Grave wax', { hard: .9, sound: 'dirt' });
+block('waxblock', 'Wax block', { hard: .9, sound: 'dirt' });
 block('ash', 'Ash', soft);
 block('banner', 'Lamp banner', { ...wood, hard: .3 });
 block('tallgrass', 'Heath grass', { ...plant, drop: null });
@@ -196,12 +196,12 @@ blade('club', 'Knotted club', 9, .45, 3, 3, '#8a6440'); blade('stoneblade', 'Fli
 blade('greatsword', 'Orrick greatsword', 38, .75, 3.8, 110, '#b9c4cc', { big: 1, desc: 'Slow and heavy. Staggers most foes.' }); blade('silversword', 'Silver sword', 27, .36, 3.2, 130, '#eef6fb', { silver: 1, desc: 'Cuts Waxen for a third more damage.' });
 blade('emberblade', 'Emberwright blade', 44, .38, 3.5, 300, '#ffb04a', { fire: 1, desc: 'Sets foes alight.' });
 item('bow', 'Yew bow', { stack: 1, weapon: 'bow', dmg: 26, value: 40, col: '#9a6b3f' }); item('emberbow', 'Ember bow', { stack: 1, weapon: 'bow', dmg: 46, fire: 1, value: 260, col: '#ffb04a' });
-blade('orrickmaul', 'Orrick maul', 86, .8, 4, 280, '#d9772e', { big: 1, desc: 'Slow. It hits up to four foes and staggers them.' }); item('duskbow', 'Dusk bow', { stack: 1, weapon: 'bow', dmg: 62, value: 280, col: '#aaa5b4', desc: 'Silent, pale and very strong.' });
-item('watchbadge', 'Watch badge', { quest: true, value: 0, desc: 'Worn by the night watch of Wickholt.' }); item('hymnal', 'Drowned hymnal', { quest: true, value: 0, desc: 'The ink ran. The tune did not.' }); item('forgeheart', 'Forge heart', { quest: true, value: 0, desc: 'Iron, and still warm.' }); item('duskscale', "Widow's scale", { quest: true, value: 0, desc: 'As wide as a dinner plate.' });
+blade('orrickmaul', 'Orrick maul', 86, .8, 4, 280, '#d9772e', { big: 1, desc: 'Slow. It hits up to four foes and staggers most of them.' }); item('duskbow', 'Dusk bow', { stack: 1, weapon: 'bow', dmg: 62, value: 280, col: '#aaa5b4', desc: 'Pale and very strong.' });
+item('watchbadge', 'Watch badge', { quest: true, value: 0, desc: 'Worn by the night watch of Wickholt.' }); item('hymnal', 'Drowned hymnal', { quest: true, value: 0, desc: 'The ink ran. The tune did not.' }); item('forgeheart', 'Forge heart', { quest: true, value: 0, desc: 'Iron, and still warm.' }); item('duskscale', "Widow's scale", { quest: true, value: 0, desc: 'As wide as a hand.' });
 const armor = (k, n, a, v, col, o = {}) => item(k, n, { stack: 1, armor: a, value: v, col, desc: `Blocks ${Math.round(a * 100)}% of damage.`, ...o });
 armor('hidearmor', 'Hide coat', .15, 20, '#8a6440'); armor('ironarmor', 'Iron harness', .3, 90, '#aeb8bf'); armor('emberarmor', 'Emberplate', .45, 320, '#d9772e', { desc: 'Blocks 45% of damage. You do not take cold damage.', warm: 1 });
 const charm = (k, n, desc, eff, col) => item(k, n, { stack: 1, charm: eff, desc, value: 80, col });
-charm('charmwolf', 'Wolf-tooth charm', 'You move 12% faster.', { speed: .12 }, '#e8e2d0'); charm('charmmoth', 'Moth-wing charm', 'Falls do not hurt you and you jump higher.', { fall: 1, jump: .12 }, '#b5b0bd'); charm('charmcoal', 'Coal-heart charm', 'Ember returns 60% faster.', { ember: .6 }, '#f07a2a'); charm('charmmole', 'Mole charm', 'You dig 40% faster.', { dig: .4 }, '#7f6a58'); charm('charmwax', 'Waxen thumb', 'Hits return 6% of damage as health.', { leech: .06 }, '#dccfb2');
+charm('charmwolf', 'Wolf-tooth charm', 'You move 12% faster.', { speed: .12 }, '#e8e2d0'); charm('charmmoth', 'Moth-wing charm', 'Falls do not hurt you and you jump higher.', { fall: 1, jump: .12 }, '#b5b0bd'); charm('charmcoal', 'Coal-heart charm', 'Ember returns 60% faster.', { ember: .6 }, '#f07a2a'); charm('charmmole', 'Mole charm', 'You dig 40% faster.', { dig: .4 }, '#7f6a58'); charm('charmwax', 'Waxen thumb', 'Melee hits heal 6% of your weapon damage.', { leech: .06 }, '#dccfb2');
 charm('charmbell', 'Drowned chime', 'Cold does not slow you and you do not run out of air.', { warm: 1, air: 1 }, '#5fa8b8'); charm('charmpane', "Grandfather's pane", 'You carry a warm light. Ember returns 40% faster.', { light: 1, ember: .4 }, '#ffcf73');
 
 const R = (out, n, need, at = null) => ({ out, n, need, at });
