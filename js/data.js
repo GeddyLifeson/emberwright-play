@@ -175,11 +175,19 @@ block('bellchild', "Child's bell", { ...chime, box: [5, 0, 5, 11, 9, 11], say: "
 block('furnacecold', 'Cold furnace', { ...fixed, t: ['kilnT', 'coldfront', 'kilnT'], use: 'furnace', say: 'Light the furnace (1 pitchcoal or torch)' }); block('furnacelit', 'Burning furnace', { ...fixed, t: ['kilnT', 'kilnS', 'kilnT'], light: 14, glow: .4 });
 block('dusklamp', 'Dark lamp', { ...fixed, shape: 'box', box: [4, 0, 4, 12, 13, 12], t: 'duskS', use: 'dusk', say: 'Light the lamp' }); block('dusklit', 'Lit lamp', { ...fixed, shape: 'box', box: [4, 0, 4, 12, 13, 12], t: 'lantern', light: 15, glow: .9 });
 block('tablet', 'Carved tablet', { ...fixed, shape: 'box', box: [2, 0, 6, 14, 15, 10], use: 'tablet', say: 'Read the tablet' });
+// New blocks go at the end of this list. A save stores block numbers, so the order must not change.
+tex('doorB', P => { P.fill(PAL.wood, 1, 5); for (let y = 0; y < 16; y++) { P.shade(5, y, .6); P.shade(10, y, .6); } P.rect(0, 11, 16, 2, [70, 74, 80]); P.rect(12, 2, 2, 3, [196, 158, 76]); });
+tex('doorT', P => { P.fill(PAL.wood, 1, 5); for (let y = 0; y < 16; y++) { P.shade(5, y, .6); P.shade(10, y, .6); } P.rect(0, 2, 16, 2, [70, 74, 80]); P.rect(6, 6, 4, 5, [255, 214, 120]); P.rect(7, 6, 1, 5, [70, 60, 54]); });
+tex('homeS', P => { bricks(hx('4a4e57 545963 5f6570 6a707b'), 8, 4)(P); P.rect(4, 4, 8, 9, [40, 26, 20]); P.rect(5, 6, 6, 7, [255, 150, 50]); P.rect(6, 8, 4, 5, [255, 220, 130]); });
+tex('homeT', P => { bricks(hx('4a4e57 545963 5f6570 6a707b'), 8, 4)(P); P.rect(5, 5, 6, 6, [255, 170, 70]); });
+const DOORS = {}, doorId = {};
+for (const ax of ['x', 'z']) for (const open of [0, 1]) for (const top of [0, 1]) { const k = ax + open + top, thinZ = (ax === 'x') !== !!open, b = block(k === 'x00' ? 'door' : 'door' + k, 'Door', { ...wood, hard: .8, shape: 'box', solid: !open, box: open ? thinZ ? [0, 0, 0, 16, 16, 3] : [0, 0, 0, 3, 16, 16] : thinZ ? [0, 0, 6, 16, 16, 9] : [6, 0, 0, 9, 16, 16], t: top ? 'doorT' : 'doorB', drop: 'door', use: 'door', say: open ? 'Close the door' : 'Open the door' }); DOORS[b.id] = { ax, open, top }; doorId[k] = b.id; }
+block('homefire', 'Homefire', { ...rock, t: ['homeT', 'homeS', 'brick'], light: 15, glow: .5, use: 'home', say: 'Tend the Homefire' });
 const ITEMS = {};
 const item = (key, name, o = {}) => ITEMS[key] = { key, name, stack: 99, value: 1, ...o };
 for (const b of BLOCKS) if (b.id) item(b.key, b.name, { block: b.id, value: 1 });
 Object.assign(ITEMS.torch, { value: 1 }); ITEMS.lantern.value = 8; ITEMS.emberglass.value = 60; ITEMS.emberglass.desc = 'A pane that holds a living flame. Beacons need one.';
-item('stick', 'Stick'); item('coal', 'Pitchcoal', { value: 2 }); item('rawiron', 'Raw iron', { value: 4 }); item('iron', 'Iron bar', { value: 8 });
+ITEMS.homefire.value = 60; ITEMS.homefire.desc = 'You wake beside it, and the lamp road leads to it. Foes keep away.'; item('stick', 'Stick'); item('coal', 'Pitchcoal', { value: 2 }); item('rawiron', 'Raw iron', { value: 4 }); item('iron', 'Iron bar', { value: 8 });
 item('rawsilver', 'Raw silver', { value: 9 }); item('silver', 'Silver bar', { value: 18 });
 item('shard', 'Ember shard', { value: 12, desc: 'Warm to the touch. Found deep, near slate.' });
 item('hide', 'Hide', { value: 4 }); item('wax', 'Grave wax lump', { value: 3, desc: 'What is left of the Waxen.' }); item('dust', 'Moth dust', { value: 10, desc: 'Grey scales from a night moth.' });
@@ -208,7 +216,7 @@ const R = (out, n, need, at = null) => ({ out, n, need, at });
 const RECIPES = [
   R('planks', 4, { '#log': 1 }), R('stick', 4, { planks: 2 }), R('torch', 4, { stick: 1, coal: 1 }), R('bench', 1, { planks: 4 }), R('club', 1, { '#log': 1, stick: 1 }), R('fire', 1, { stick: 4, '#log': 1 }),
   R('woodpick', 1, { planks: 3, stick: 2 }, 'bench'), R('woodaxe', 1, { planks: 3, stick: 2 }, 'bench'), R('stonepick', 1, { cobble: 3, stick: 2 }, 'bench'), R('stoneaxe', 1, { cobble: 3, stick: 2 }, 'bench'), R('stoneblade', 1, { cobble: 3, stick: 1 }, 'bench'),
-  R('kiln', 1, { cobble: 8 }, 'bench'), R('chest', 1, { planks: 8 }, 'bench'), R('bed', 1, { hide: 2, planks: 2 }, 'bench'), R('bow', 1, { stick: 4, hide: 1 }, 'bench'), R('arrow', 8, { stick: 2, cobble: 1 }, 'bench'), R('hidearmor', 1, { hide: 6 }, 'bench'),
+  R('kiln', 1, { cobble: 8 }, 'bench'), R('chest', 1, { planks: 8 }, 'bench'), R('door', 1, { planks: 6 }, 'bench'), R('homefire', 1, { emberglass: 1, stonebrick: 8, iron: 4 }, 'bench'), R('bed', 1, { hide: 2, planks: 2 }, 'bench'), R('bow', 1, { stick: 4, hide: 1 }, 'bench'), R('arrow', 8, { stick: 2, cobble: 1 }, 'bench'), R('hidearmor', 1, { hide: 6 }, 'bench'),
   R('anvil', 1, { iron: 5 }, 'bench'), R('fence', 3, { planks: 1, stick: 1 }, 'bench'), R('plankslab', 2, { planks: 1 }, 'bench'), R('darkplanks', 4, { pinelog: 1 }, 'bench'), R('stonebrick', 4, { cobble: 4 }, 'bench'), R('brick', 4, { slate: 4 }, 'bench'), R('brickslab', 2, { brick: 1 }, 'bench'), R('timber', 4, { planks: 2, stick: 2 }, 'bench'), R('thatch', 2, { stick: 4 }, 'bench'), R('banner', 1, { hide: 1, stick: 1 }, 'bench'),
   R('iron', 1, { rawiron: 1, coal: 1 }, 'kiln'), R('silver', 1, { rawsilver: 1, coal: 1 }, 'kiln'), R('glass', 2, { sand: 2 }, 'kiln'), R('stone', 2, { cobble: 2 }, 'kiln'), R('emberglass', 1, { shard: 3, glass: 1 }, 'kiln'), R('lantern', 1, { glass: 1, torch: 1, stick: 1 }, 'kiln'),
   R('roast', 1, { meat: 1 }, 'fire'), R('stew', 1, { meat: 1, mushroom: 1, berries: 2 }, 'fire'), R('tonic', 1, { berries: 4, wax: 2 }, 'fire'), R('emberdraught', 1, { mushroom: 2, dust: 1 }, 'fire'),
